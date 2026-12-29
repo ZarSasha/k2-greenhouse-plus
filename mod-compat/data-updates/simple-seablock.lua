@@ -6,14 +6,19 @@
 ---------------------------------------------------------------------------------------------------
 -- COMPATIBILITY FOR SIMPLE SEABLOCK & BOB'S ORES
 ---------------------------------------------------------------------------------------------------
--- The Simple Seablock mod applies a 20x bonus multiplier to the yield of charcoal burning to
--- compensate for low yields from trees grown with the agricultural tower (they deliver an output
--- of 9.2 wood/min from 46 active "fields" and recycling of seeds). This code just applies that
--- bonus to trees instead and adjusts recipes accordingly. The default output of the greenhouse
--- (0.5 wood/s) doesn't really need to change, because they output 30 wood/min * (441 tiles / 61.25
--- tiles) = 216 wood/min from the same 21x21 area, which is ~23.5x as efficient (no less than
--- ~22.3x when accounting for power consumption). Making charcoal will require more machines and
--- more energy, but there is really no issue with that.
+-- The Simple Seablock (as of v1.11.0) increases the yield from tree farms by a factor of 36x in
+-- various ways, by reducing time to grow a tree from 10 to 5 minutes, increasing yield pr. harvest
+-- from 4 to 20 pieces of wood, and finally by doubling the yield of charcoal burning.
+
+-- Normally, the agricultural tower delivers a yield of 18.4 wood/min from 46 active "fields", but
+-- only 9.2 wood/min when accounting for seed extraction (2 wood -> 1 seed), which converts into
+-- 4.6 coal/min. With the changes from the mod above, that should increase to 184 wood/min, or
+-- 165.6 wood/min with seed extraction, converting to the same amount of coal.
+
+-- The greenhouse from this mod outputs 30 wood/min * (441 tiles / 61.25 tiles) = 216 wood/min from
+-- the same 21x21 area, which is roughly 30% more efficient, or at least 20% more efficient when
+-- accounting for power consumption. I figure that it's fine for there to be a small benefit to
+-- building the much more costly greenhouses.
 
 if not mods["SimpleSeablock"] then return end
 
@@ -33,25 +38,15 @@ local function addMiningProductivity(recipe, pos)
     end
 end
 
---- TREE AND TREE SEED EXTRACTION YIELD ---
-
-local tree_plant = data.raw.plant["tree-plant"] -- nil check likely unneeded
-for _, result in pairs(tree_plant.minable.results) do
-    if result.name == "wood" then result.amount = 40+2 end
-end
-
--- Note: This increases the output of the tree farms by 20x (9.2 -> 184 wood/min -> 92 coal/min),
--- thus eliminating the need for the charcoal bonus multiplier.
-
 --- DRIFTWOOD ---
 
--- Increases yields from foraging for wood by 20x.
+-- Increases yields from foraging for wood by 20x (NB: may not be necessary with a future update).
 local foraging = data.raw.recipe["driftwood-forage"]
 foraging.energy_required = 0.5
 
 --- GREENHOUSE TECH ---
 
--- Reduces cost of researching greenhouse tech to match of the agricultural tower.
+-- Reduces cost of researching greenhouse tech to match that of the agricultural tower.
 local greenhouse_tech = data.raw.technology[PREFIX.."greenhouse-tech"]
 if greenhouse_tech ~= nil then
     greenhouse_tech.unit.count = 30
