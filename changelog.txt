@@ -1,4 +1,12 @@
 ---------------------------------------------------------------------------------------------------
+Version: 1.7.16
+Date: 2026-12-29
+  Balancing:
+    - Greenhouse for trees: Halved the required amount of tree seeds for the recipe, mostly because
+      they are slow to produce and create a large bottleneck within in a simple mall setup.
+  Compatibility:
+    - Simple Seablock: Removed the buff to driftwood foraging again.
+---------------------------------------------------------------------------------------------------
 Version: 1.7.15
 Date: 2026-12-29
   Compatibility:

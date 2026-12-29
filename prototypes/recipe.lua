@@ -91,7 +91,7 @@ local function createGreenhouseRecipe(Variant, Order)
     end
 
     -- Adds seeds and bed to recipe:
-    local TreeSeed = SPACE_AGE and {"tree-seed", 10} or {"wood", 10}
+    local TreeSeed = SPACE_AGE and {"tree-seed", 5} or {"wood", 10}
     local Landfill = KRASTORIO2 and {"stone", 25} or {"landfill", 1}
     local Seed = {
         ["tree"]        = TreeSeed,

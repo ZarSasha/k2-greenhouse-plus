@@ -38,12 +38,6 @@ local function addMiningProductivity(recipe, pos)
     end
 end
 
---- DRIFTWOOD ---
-
--- Increases yields from foraging for wood by 20x (NB: may not be necessary with a future update).
-local foraging = data.raw.recipe["driftwood-forage"]
-foraging.energy_required = 0.5
-
 --- GREENHOUSE TECH ---
 
 -- Reduces cost of researching greenhouse tech to match that of the agricultural tower.
